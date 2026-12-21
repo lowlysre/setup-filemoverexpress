@@ -65,11 +65,11 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/semver": "^7.8.0",
     "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.2",
-    "oxlint": "^1.96.0",
+    "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2007",
     "prettier": "^3.10.2",
     "typescript": "^7.0.2",
