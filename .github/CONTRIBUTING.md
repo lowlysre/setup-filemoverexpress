@@ -25,7 +25,10 @@ npm run all
 
 ## Commit dist/
 
-Runners execute `dist/index.js` straight from the repository, so `dist/` is committed. Run `npm run build` and commit the result with every change to `src/` or to dependencies. CI's Check dist/ job rebuilds and fails on any difference, and uploads the expected `dist/` as an artifact.
+Runners execute `dist/index.js` straight from the repository, so `dist/` is committed. Run `npm run build` and commit the result with every change to `src/` or to dependencies. CI's Check dist/ job rebuilds and compares:
+
+- On pull requests from branches in this repository, including Dependabot's, the Commit dist/ job commits the rebuilt `dist/` to the branch. GitHub holds the workflow runs for that commit until someone with write access selects **Approve workflows to run** on the pull request.
+- On pull requests from forks and on `main`, the job fails and uploads the expected `dist/` as an artifact.
 
 ## Tests
 
