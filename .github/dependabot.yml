@@ -1,28 +1,64 @@
 version: 2
 
+# Cross-ecosystem grouping: one PR for all minor/patch bumps, one PR for all majors.
+# Each ecosystem is listed once per group; `allow.update-types` splits the bumps
+# between them and only applies to version updates, not security updates.
+multi-ecosystem-groups:
+  minor-patch:
+    schedule:
+      interval: weekly
+  major:
+    schedule:
+      interval: weekly
+
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: minor-patch
+    patterns:
+      - '*'
+    allow:
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 10
     groups:
-      npm-minor-patch:
-        applies-to: version-updates
+      npm-security:
+        applies-to: security-updates
         patterns:
           - '*'
         update-types:
           - minor
           - patch
-      npm-major:
-        applies-to: version-updates
-        patterns:
-          - '*'
+
+  - package-ecosystem: npm
+    directory: /
+    multi-ecosystem-group: major
+    patterns:
+      - '*'
+    allow:
+      - dependency-name: '*'
         update-types:
-          - major
-      npm-security:
+          - version-update:semver-major
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: github-actions
+    directory: /
+    multi-ecosystem-group: minor-patch
+    patterns:
+      - '*'
+    allow:
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+    cooldown:
+      default-days: 7
+    groups:
+      actions-security:
         applies-to: security-updates
         patterns:
           - '*'
@@ -32,28 +68,12 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    multi-ecosystem-group: major
+    patterns:
+      - '*'
+    allow:
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-major
     cooldown:
       default-days: 7
-    groups:
-      actions-minor-patch:
-        applies-to: version-updates
-        patterns:
-          - '*'
-        update-types:
-          - minor
-          - patch
-      actions-major:
-        applies-to: version-updates
-        patterns:
-          - '*'
-        update-types:
-          - major
-      actions-security:
-        applies-to: security-updates
-        patterns:
-          - '*'
-        update-types:
-          - minor
-          - patch

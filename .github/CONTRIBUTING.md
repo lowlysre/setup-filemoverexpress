@@ -55,7 +55,7 @@ Then point a transfer profile at it with `bucket: fme-e2e` and `endpoint: http:/
 
 ## Workflows
 
-- Every remote `uses:` is pinned to a full commit SHA with its release tag in a comment. Dependabot proposes updates weekly: minor and patch bumps together in one pull request per ecosystem, majors in another.
+- Every remote `uses:` is pinned to a full commit SHA with its release tag in a comment. Dependabot proposes updates weekly: minor and patch bumps across npm and GitHub Actions together in one pull request, majors across both in another.
 - Every job starts with step-security/harden-runner in audit mode, which records outbound network calls on Linux, macOS, and Windows runners.
 - CI runs actionlint and zizmor on every pull request. CodeQL scans the workflows and TypeScript on pull requests, pushes to `main`, and weekly.
 - The Docs workflow builds the site on pull requests that touch it, and deploys it to GitHub Pages on pushes to `main`.
